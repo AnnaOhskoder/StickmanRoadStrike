@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using VContainer;
 using VContainer.Unity;
+using UnityEngine.InputSystem;
 
 public enum GameState
 {
@@ -42,7 +43,7 @@ public class GameManager : ITickable
 
     public void Tick()
     {
-        if (this.CurrentState == GameState.Ready && Input.GetMouseButtonDown(0))
+        if (this.CurrentState == GameState.Ready && Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
         {
             this.StartGame();
         }
